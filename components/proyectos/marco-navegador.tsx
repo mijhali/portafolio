@@ -34,7 +34,10 @@ export function MarcoNavegador({ direccion, children, className }: Props) {
   );
 }
 
-/** Quita el protocolo para mostrar la dirección como en la barra del navegador. */
-export function direccionVisible(url: string) {
-  return url.replace(/^https?:\/\//, "");
+/**
+ * Quita el protocolo para mostrar la dirección como en la barra del navegador.
+ * Sin demo publicada, las capturas son de una copia local.
+ */
+export function direccionVisible(url?: string) {
+  return url ? url.replace(/^https?:\/\//, "") : "localhost";
 }

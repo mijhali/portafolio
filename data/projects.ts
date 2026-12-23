@@ -14,6 +14,10 @@ import sazonCarta from "@/public/proyectos/sazon-de-casa/celular-carta.jpg";
 import sazonInicio from "@/public/proyectos/sazon-de-casa/celular-inicio.jpg";
 import sazonReservas from "@/public/proyectos/sazon-de-casa/celular-reservas.jpg";
 import sazonEscritorio from "@/public/proyectos/sazon-de-casa/escritorio.jpg";
+import telarExistencias from "@/public/proyectos/telar-indigo/celular-existencias.jpg";
+import telarInicio from "@/public/proyectos/telar-indigo/celular-inicio.jpg";
+import telarPedidos from "@/public/proyectos/telar-indigo/celular-pedidos.jpg";
+import telarEscritorio from "@/public/proyectos/telar-indigo/escritorio.jpg";
 
 export type Imagen = { src: StaticImageData; alt: string };
 
@@ -38,7 +42,8 @@ export type Proyecto = {
     /** Capturas de celular, verticales. */
     celular: Imagen[];
   };
-  demoUrl: string;
+  /** Demo publicada. Sin ella, la tarjeta solo enlaza al código. */
+  demoUrl?: string;
   repoUrl: string;
   /** Aviso cuando el negocio es inventado. */
   aviso?: string;
@@ -194,6 +199,67 @@ export const proyectos: Proyecto[] = [
       descripcion:
         "52 segundos, sin sonido, grabados en una copia local con los datos de ejemplo: una compra desde el celular (búsqueda, peso y molido, carrito, datos y pago simulado), el pedido que llega al panel ya pagado, su paso a preparación y el stock que baja de 5 a 4.",
     },
+  },
+  {
+    slug: "telar-indigo",
+    titulo: "Telar Índigo",
+    tipo: "Sistema de inventario y ventas",
+    resumen:
+      "Sistema para una distribuidora mayorista de jeans: stock por talla, color y bodega, compras con costo promedio, pedidos con precios por volumen y reportes de margen.",
+    problema:
+      "Una distribuidora de ropa maneja cientos de combinaciones de referencia, talla y color en más de una bodega. Con hojas de cálculo nadie sabe cuánto queda de verdad, dos vendedores ofrecen la misma última prenda, el flete no entra en el costo y el margen de cada referencia es una suposición.",
+    solucion:
+      "Un sistema web donde cada variante lleva su stock físico, comprometido y disponible en cada bodega, las compras actualizan el costo promedio con el flete incluido y los pedidos toman el precio de la lista del cliente según el volumen. Cada rol ve solo lo suyo, y el backend garantiza que dos pedidos al mismo tiempo nunca vendan la misma última prenda.",
+    funcionalidades: [
+      "Referencias con variantes por talla y color, cada una con su SKU y su stock mínimo",
+      "Stock por bodega: físico, comprometido en pedidos y disponible para vender",
+      "Entradas, salidas, ajustes por conteo y traslados entre bodegas, con historial y alertas de stock bajo",
+      "Compras con flete y otros gastos repartidos, y costo promedio ponderado que se recalcula al recibir",
+      "Pedidos con listas de precios por cliente, precio por volumen y descuento; se comprometen al crearse y se despachan después",
+      "Reportes de inventario valorizado, rotación, rentabilidad por referencia, compras y ventas, exportables a Excel",
+      "Usuarios, roles con permisos por módulo y registro de actividad; Ventas no ve costos ni márgenes",
+    ],
+    resultados: [
+      { valor: "1", etiqueta: "pedido se lleva la última prenda" },
+      { valor: "52", etiqueta: "tests automáticos" },
+      { valor: "5", etiqueta: "roles con permisos distintos" },
+    ],
+    notaResultados:
+      "La prueba de concurrencia lanza pedidos al mismo tiempo contra PostgreSQL: por la última prenda entra uno y el otro se rechaza, y de 20 pedidos por 5 prendas se crean exactamente 5. Los tests cubren precios por volumen, costo promedio, permisos y la API contra una base de datos real.",
+    tecnologias: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "ExcelJS",
+      "Vitest",
+    ],
+    imagenes: {
+      portada: {
+        src: telarEscritorio,
+        alt: "Inicio de Telar Índigo en escritorio, con el inventario valorizado, los pedidos pendientes, las ventas por semana y las prendas bajo el mínimo",
+      },
+      celular: [
+        {
+          src: telarInicio,
+          alt: "Inicio del rol Ventas en celular, con las prendas en bodega y los pedidos pendientes, sin costos",
+        },
+        {
+          src: telarPedidos,
+          alt: "Lista de pedidos pendientes en celular, con cliente, fecha, prendas y total",
+        },
+        {
+          src: telarExistencias,
+          alt: "Existencias en celular, con el stock disponible, comprometido y bajo el mínimo",
+        },
+      ],
+    },
+    repoUrl: "https://github.com/mijhali/inventario-textil",
+    aviso:
+      "Proyecto de demostración: la distribuidora, sus clientes y sus cifras son inventados. Todavía no tiene demo publicada; se corre en local con las instrucciones del repositorio, que trae un usuario de prueba por rol.",
   },
   {
     slug: "sazon-de-casa",

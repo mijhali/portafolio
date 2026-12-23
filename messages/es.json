@@ -104,7 +104,7 @@
   },
   "Proyectos": {
     "titulo": "Proyectos",
-    "bajada": "Cada proyecto resuelve un problema real de un negocio. Puedes probar la demo y revisar el código.",
+    "bajada": "Cada proyecto resuelve un problema real de un negocio. Puedes revisar el código de todos y probar las demos publicadas.",
     "problema": "El problema",
     "verCaso": "Ver el caso completo",
     "verCasoDe": "Ver el caso completo de {titulo}",

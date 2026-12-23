@@ -5,7 +5,10 @@ import { IconoGitHub } from "@/components/iconos-marca";
 import { Button } from "@/components/ui/button";
 import type { Proyecto } from "@/data/projects";
 
-/** Botones a la demo y al repositorio; se abren en otra pestaña. */
+/**
+ * Botones a la demo y al repositorio; se abren en otra pestaña. Sin demo
+ * publicada, el del código pasa a ser el principal.
+ */
 export function EnlacesProyecto({
   proyecto,
 }: {
@@ -15,14 +18,16 @@ export function EnlacesProyecto({
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
-      <Button asChild>
-        <a href={proyecto.demoUrl} target="_blank" rel="noopener noreferrer">
-          {t("demo")}
-          <ArrowUpRightIcon aria-hidden="true" />
-          <span className="sr-only">{t("nuevaPestana")}</span>
-        </a>
-      </Button>
-      <Button asChild variant="outline">
+      {proyecto.demoUrl && (
+        <Button asChild>
+          <a href={proyecto.demoUrl} target="_blank" rel="noopener noreferrer">
+            {t("demo")}
+            <ArrowUpRightIcon aria-hidden="true" />
+            <span className="sr-only">{t("nuevaPestana")}</span>
+          </a>
+        </Button>
+      )}
+      <Button asChild variant={proyecto.demoUrl ? "outline" : "default"}>
         <a href={proyecto.repoUrl} target="_blank" rel="noopener noreferrer">
           <IconoGitHub />
           {t("codigo")}

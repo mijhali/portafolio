@@ -7,6 +7,10 @@ import { proyectos } from "@/data/projects";
 export function Proyectos() {
   const t = useTranslations("Proyectos");
   const [destacado, ...resto] = proyectos;
+  // En la grilla de dos columnas, un proyecto que queda solo al final va
+  // ancho, como el destacado.
+  const suelto = resto.length % 2 === 1 ? resto.at(-1) : undefined;
+  const enGrilla = suelto ? resto.slice(0, -1) : resto;
 
   return (
     <section id="proyectos" aria-labelledby="proyectos-titulo">
@@ -18,13 +22,14 @@ export function Proyectos() {
         />
         <div className="mt-10 flex flex-col gap-6">
           {destacado && <TarjetaProyecto proyecto={destacado} ancha />}
-          {resto.length > 0 && (
+          {enGrilla.length > 0 && (
             <div className="grid gap-6 md:grid-cols-2">
-              {resto.map((proyecto) => (
+              {enGrilla.map((proyecto) => (
                 <TarjetaProyecto key={proyecto.slug} proyecto={proyecto} />
               ))}
             </div>
           )}
+          {suelto && <TarjetaProyecto proyecto={suelto} ancha />}
         </div>
       </div>
     </section>
