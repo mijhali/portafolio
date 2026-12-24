@@ -221,7 +221,7 @@ export const proyectos: Proyecto[] = [
     ],
     resultados: [
       { valor: "1", etiqueta: "pedido se lleva la última prenda" },
-      { valor: "52", etiqueta: "tests automáticos" },
+      { valor: "54", etiqueta: "tests automáticos" },
       { valor: "5", etiqueta: "roles con permisos distintos" },
     ],
     notaResultados:
@@ -257,9 +257,10 @@ export const proyectos: Proyecto[] = [
         },
       ],
     },
+    demoUrl: "https://telar-indigo.vercel.app",
     repoUrl: "https://github.com/mijhali/inventario-textil",
     aviso:
-      "Proyecto de demostración: la distribuidora, sus clientes y sus cifras son inventados. Todavía no tiene demo publicada; se corre en local con las instrucciones del repositorio, que trae un usuario de prueba por rol.",
+      "Proyecto de demostración: la distribuidora, sus clientes y sus cifras son inventados, y vuelven a los de ejemplo cada día. Entra con el botón de cualquier rol; si la demo estuvo sin visitas, la primera carga tarda unos segundos.",
   },
   {
     slug: "sazon-de-casa",
