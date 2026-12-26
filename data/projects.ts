@@ -339,17 +339,17 @@ export const proyectos: Proyecto[] = [
       "Filtros por color y rango de precio, y orden por destacados o precio, guardados en la dirección",
       "Ficha con galería, selector de color, mensaje para la tarjeta y personalización",
       "Pedido que se guarda en el navegador y se mantiene entre pestañas",
-      "Mensaje del pedido ya escrito, con fecha estimada calculada en días hábiles",
+      "Pedido copiado en un solo mensaje y chat de la tienda abierto para pegarlo, con fecha estimada en días hábiles",
       "Preguntas frecuentes sobre tiempos de tejido, entregas, personalización y cuidados",
       "Ficha de tienda y de cada producto para Google (schema.org), imagen para compartir por producto y sitemap",
     ],
     resultados: [
       { valor: "97", etiqueta: "en rendimiento en celular" },
       { valor: "100", etiqueta: "en SEO y buenas prácticas" },
-      { valor: "10", etiqueta: "tests automáticos" },
+      { valor: "14", etiqueta: "tests automáticos" },
     ],
     notaResultados:
-      "Puntajes de Lighthouse en modo celular sobre la tienda publicada: 97 en la portada y el catálogo y 94 en una ficha de producto, con accesibilidad entre 98 y 100. Los tests cubren el mensaje del pedido, la fecha estimada, los filtros del catálogo y que cada producto tenga una categoría válida.",
+      "Puntajes de Lighthouse en modo celular sobre la tienda publicada: 97 en la portada y el catálogo y 94 en una ficha de producto, con accesibilidad entre 98 y 100. Los tests cubren el mensaje del pedido, la fecha estimada, los filtros del catálogo, los canales de mensajes y que cada producto tenga una categoría válida.",
     tecnologias: [
       "Next.js",
       "TypeScript",
