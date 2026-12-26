@@ -10,6 +10,10 @@ import cafePanel from "@/public/proyectos/cafe-altura/celular-panel.jpg";
 import cafeProducto from "@/public/proyectos/cafe-altura/celular-producto.jpg";
 import cafeEscritorio from "@/public/proyectos/cafe-altura/escritorio.jpg";
 import cafeVideoPortada from "@/public/proyectos/cafe-altura/video-portada.jpg";
+import miinosInicio from "@/public/proyectos/miinos-crochet/celular-inicio.jpg";
+import miinosPedido from "@/public/proyectos/miinos-crochet/celular-pedido.jpg";
+import miinosProducto from "@/public/proyectos/miinos-crochet/celular-producto.jpg";
+import miinosEscritorio from "@/public/proyectos/miinos-crochet/escritorio.jpg";
 import sazonCarta from "@/public/proyectos/sazon-de-casa/celular-carta.jpg";
 import sazonInicio from "@/public/proyectos/sazon-de-casa/celular-inicio.jpg";
 import sazonReservas from "@/public/proyectos/sazon-de-casa/celular-reservas.jpg";
@@ -319,6 +323,64 @@ export const proyectos: Proyecto[] = [
     repoUrl: "https://github.com/mijhali/sazon-de-casa",
     aviso:
       "Proyecto de demostración: el restaurante, su dirección y sus reseñas son inventados.",
+  },
+  {
+    slug: "miinos-crochet",
+    titulo: "Miinos Crochet",
+    tipo: "Tienda de productos hechos a mano",
+    resumen:
+      "Tienda de tejidos a crochet hechos por encargo: el cliente elige el color, escribe el mensaje de la tarjeta y envía el pedido completo por mensaje, sin pagar en la web.",
+    problema:
+      "Quien vende tejidos hechos a mano suele mostrar sus productos en fotos sueltas y responder lo mismo una y otra vez: qué colores hay, cuánto cuesta, cuánto demora y si llega a su distrito. Cada pedido se arma a pedacitos en el chat y es fácil olvidar un color o el mensaje de la tarjeta.",
+    solucion:
+      "Un catálogo pensado para el celular, con categorías, filtros por color y precio, y una ficha por producto donde se elige el color y se personaliza. El pedido se guarda en el navegador y sale en un solo mensaje con cada producto, su color, la tarjeta, los datos de entrega y la fecha estimada según los días de tejido. Las categorías nuevas aparecen solas al agregar productos.",
+    funcionalidades: [
+      "Catálogo con categorías y tipos que salen de los datos: hoy flores, y luego amigurumis o accesorios sin tocar el código",
+      "Filtros por color y rango de precio, y orden por destacados o precio, guardados en la dirección",
+      "Ficha con galería, selector de color, mensaje para la tarjeta y personalización",
+      "Pedido que se guarda en el navegador y se mantiene entre pestañas",
+      "Mensaje del pedido ya escrito, con fecha estimada calculada en días hábiles",
+      "Preguntas frecuentes sobre tiempos de tejido, entregas, personalización y cuidados",
+      "Ficha de tienda y de cada producto para Google (schema.org), imagen para compartir por producto y sitemap",
+    ],
+    resultados: [
+      { valor: "97", etiqueta: "en rendimiento en celular" },
+      { valor: "100", etiqueta: "en SEO y buenas prácticas" },
+      { valor: "10", etiqueta: "tests automáticos" },
+    ],
+    notaResultados:
+      "Puntajes de Lighthouse en modo celular sobre la tienda publicada: 97 en la portada y el catálogo y 94 en una ficha de producto, con accesibilidad entre 98 y 100. Los tests cubren el mensaje del pedido, la fecha estimada, los filtros del catálogo y que cada producto tenga una categoría válida.",
+    tecnologias: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Zustand",
+    ],
+    imagenes: {
+      portada: {
+        src: miinosEscritorio,
+        alt: "Catálogo de Miinos Crochet en escritorio, con las categorías, los tipos de flores y ramos tejidos con su ilustración",
+      },
+      celular: [
+        {
+          src: miinosInicio,
+          alt: "Portada en celular con el título «Tejidos a crochet, punto por punto» y el botón para ver el catálogo",
+        },
+        {
+          src: miinosProducto,
+          alt: "Ficha de un ramo en celular, con su galería, el precio y el aviso de precios referenciales",
+        },
+        {
+          src: miinosPedido,
+          alt: "Pedido en celular con un ramo de rosas, el total y el formulario de entrega",
+        },
+      ],
+    },
+    demoUrl: "https://miinos-crochet.vercel.app",
+    repoUrl: "https://github.com/mijhali/tienda-crochet",
+    aviso:
+      "Tienda real en preparación: los productos y los precios todavía son de ejemplo, y la web no cobra nada.",
   },
 ];
 
